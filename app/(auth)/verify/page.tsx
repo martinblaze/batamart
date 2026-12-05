@@ -157,7 +157,7 @@ export default function VerifyPage() {
         </button>
       </p>
 
-      {!process.env.NEXT_PUBLIC_PRODUCTION && (
+      {process.env.NODE_ENV !== 'production' && !process.env.NEXT_PUBLIC_PRODUCTION && (
         <AuthNotice tone="warning" className="mt-6">
           Development mode — the code is printed to your terminal.
         </AuthNotice>

@@ -1802,7 +1802,11 @@ export default function MarketplacePage() {
     } else {
       enqueueProductView(id)
     }
-    window.location.href = token ? `/product/${id}` : '/login'
+    if (token) {
+      router.push(`/product/${id}`)
+    } else {
+      router.push('/login')
+    }
   }
 
   // ── Derived data ──

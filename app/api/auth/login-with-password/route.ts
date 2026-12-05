@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
     const user = await prisma.user.findUnique({ where: { email } })
 
     if (!user) {
-      return NextResponse.json({ error: 'Account not found' }, { status: 404 })
+      return NextResponse.json({ error: 'Invalid email or password' }, { status: 401 })
     }
 
     // Riders have a separate login at /rider/login.

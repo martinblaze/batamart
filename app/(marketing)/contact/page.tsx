@@ -34,7 +34,7 @@ const CHANNELS = [
   {
     label: 'WhatsApp',
     value: '+234 7076770305',
-    href: 'https://wa.me/234XXXXXXXXXX',
+    href: 'https://wa.me/2347076770305',
     note: 'Fastest during support hours',
     external: true,
   },

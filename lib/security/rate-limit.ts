@@ -77,8 +77,8 @@ export async function checkRateLimitDistributed(
         'Content-Type': 'application/json',
       },
       body: JSON.stringify([
-        ['GET', key],
-        ['TTL', key],
+        ['INCR', key],
+        ['EXPIRE', key, ttlSecs],
       ]),
       cache: 'no-store',
     })
@@ -86,15 +86,14 @@ export async function checkRateLimitDistributed(
     if (!res.ok) return checkRateLimit(key, max, windowMs)
 
     const data = await res.json()
-    const count = Number(data?.[0]?.result ?? 0)
-    const ttl = Number(data?.[1]?.result ?? ttlSecs)
+    const count = Number(data?.[0]?.result ?? 1)
 
-    if (!Number.isFinite(count) || !Number.isFinite(ttl)) {
+    if (!Number.isFinite(count)) {
       return checkRateLimit(key, max, windowMs)
     }
 
-    if (count >= max) {
-      return { allowed: false, retryAfterSecs: Math.max(1, ttl) }
+    if (count > max) {
+      return { allowed: false, retryAfterSecs: Math.max(1, ttlSecs) }
     }
     return { allowed: true, retryAfterSecs: 0 }
   } catch {

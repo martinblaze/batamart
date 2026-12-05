@@ -64,7 +64,7 @@ function RiderLoginForm() {
         localStorage.setItem('userName', data.user.name)
 
         // 90 days, matching the rider token's expiry (see app/api/riders/login/route.ts)
-        document.cookie = `token=${data.token}; path=/; SameSite=Lax; max-age=${60 * 60 * 24 * 90}`
+        document.cookie = `token=${data.token}; path=/; SameSite=Lax; Secure; max-age=${60 * 60 * 24 * 90}`
         router.replace('/rider-dashboard')
       } else {
         setError(data.error || 'Login failed')

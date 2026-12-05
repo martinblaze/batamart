@@ -5,6 +5,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import jwt from 'jsonwebtoken'
 import { z } from 'zod'
+import { enforceJsonRequest, enforceSameOrigin } from '@/lib/security/request'
 import { updateSellerStats } from '@/lib/utils/seller-stats'
 import { ReviewType } from '@prisma/client'
 import { notifySellerReviewed, notifyRiderReviewed } from '@/lib/notification'
@@ -46,6 +47,11 @@ const reviewSchema = z.object({
 })
 
 export async function POST(req: NextRequest) {
+  const jsonErr = enforceJsonRequest(req)
+  if (jsonErr) return jsonErr
+  const originErr = enforceSameOrigin(req)
+  if (originErr) return originErr
+
   try {
     const user = await getUserFromToken(req)
     if (!user?.id) {

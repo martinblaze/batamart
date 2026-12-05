@@ -254,7 +254,7 @@ export default async function SellerProfilePage({ params }: { params: Promise<{ 
                 </div>
                 {(seller.totalReviews || 0) > 0 && (
                   <Link
-                    href={`/sellers/${id}/reviews`}
+                    href={`/seller/${id}/reviews`}
                     className="group ui-mono ui-mono-sm inline-flex flex-shrink-0 items-center gap-1.5 text-ink transition-colors hover:text-ink-secondary"
                   >
                     See all

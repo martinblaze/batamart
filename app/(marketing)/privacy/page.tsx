@@ -238,9 +238,9 @@ const SECTIONS: LegalSection[] = [
     title: "Children's privacy",
     body: (
       <p>
-        BataMart is intended for university students aged 18 and above. We do
-        not knowingly collect information from anyone under 18. If we discover
-        that we have collected data from someone under 18, we will delete it
+        BataMart is intended for university students aged 16 and above. We do
+        not knowingly collect information from anyone under 16. If we discover
+        that we have collected data from someone under 16, we will delete it
         promptly.
       </p>
     ),

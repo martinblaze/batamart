@@ -70,7 +70,7 @@ function LoginForm() {
         localStorage.setItem('userRole', data.user.role || '')
         localStorage.setItem('userId',   data.user.id)
 
-        document.cookie = `token=${data.token}; path=/; SameSite=Lax; max-age=${60 * 60 * 24 * 7}`
+        document.cookie = `token=${data.token}; path=/; SameSite=Lax; Secure; max-age=${60 * 60 * 24 * 7}`
 
         window.dispatchEvent(new Event('auth-change'))
         const redirectTo = new URLSearchParams(window.location.search).get('redirect')

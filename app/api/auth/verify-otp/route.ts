@@ -79,22 +79,16 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: true, otpSessionToken })
     }
 
-    // Login / other flows that pass a name
-    let user = await prisma.user.findFirst({
+    // Login flow — find existing user only, never create from OTP alone
+    const user = await prisma.user.findFirst({
       where: phone ? { phone: formatPhone(phone) } : { email },
     })
 
     if (!user) {
-      const referralCode = await generateUniqueReferralCode()
-      user = await prisma.user.create({
-        data: {
-          phone: phone ? formatPhone(phone) : undefined,
-          email: email || undefined,
-          name,
-          password: '',
-          referralCode,
-        },
-      })
+      return NextResponse.json(
+        { error: 'No account found. Please sign up first.' },
+        { status: 404 }
+      )
     }
 
     const token = generateToken(user.id, user.phone || user.email || '')

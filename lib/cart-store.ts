@@ -28,7 +28,7 @@ export interface CartItem {
 interface CartState {
   items: CartItem[]
   addItem: (item: Omit<CartItem, 'id' | 'quantity'> & { quantity?: number }) => void
-  removeItem: (productId: string) => void
+  removeItem: (productId: string, variantId?: string) => void
   updateQuantity: (productId: string, quantity: number) => void
   updateVariants: (productId: string, variants: Record<string, string>) => void
   clearCart: () => void
@@ -70,8 +70,8 @@ export const useCartStore = create<CartState>()(
         }
       },
 
-      removeItem: (productId) => {
-        set({ items: get().items.filter((i) => i.productId !== productId) })
+      removeItem: (productId, variantId) => {
+        set({ items: get().items.filter((i) => !(i.productId === productId && (!variantId || i.variantId === variantId))) })
       },
 
       updateQuantity: (productId, quantity) => {

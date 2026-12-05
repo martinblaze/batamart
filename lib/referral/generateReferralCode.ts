@@ -1,6 +1,7 @@
 // lib/referral/generateReferralCode.ts
 // Utility to generate unique BATAMART-XXXXXX referral codes
 
+import crypto from 'crypto'
 import { prisma } from '@/lib/prisma'
 
 /**
@@ -14,7 +15,7 @@ export async function generateUniqueReferralCode(): Promise<string> {
   for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
     let suffix = ''
     for (let i = 0; i < 6; i++) {
-      suffix += CHARS[Math.floor(Math.random() * CHARS.length)]
+      suffix += CHARS[crypto.randomInt(CHARS.length)]
     }
     const code = `BATAMART-${suffix}`
 

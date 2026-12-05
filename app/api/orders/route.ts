@@ -4,6 +4,8 @@ import { prisma } from '@/lib/prisma'
 import { getUserFromRequest } from '@/lib/auth/auth'
 import { notifyOrderPlaced } from '@/lib/notification'
 import { getDeliveryFee } from '@/lib/delivery/pricing'
+import { checkRateLimitDistributed } from '@/lib/security/rate-limit'
+import { getIpKey } from '@/lib/security/rate-limit'
 
 export const dynamic = 'force-dynamic'
 
@@ -71,7 +73,7 @@ export async function GET(request: NextRequest) {
       // ── Include orderNote so variant display works on the orders page ──
       orderNote: order.orderNote ?? null,
       deliveryAddress: `${order.deliveryHostel}, Room ${order.deliveryRoom}${order.deliveryLandmark ? `, ${order.deliveryLandmark}` : ''}`,
-      isPaid: order.status === 'COMPLETED',
+      isPaid: order.isPaid || order.status === 'COMPLETED',
     }))
 
     return NextResponse.json({ orders: formattedOrders })
@@ -87,6 +89,12 @@ export async function POST(request: NextRequest) {
     const user = await getUserFromRequest(request)
     if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    const ip = getIpKey(request.headers.get('x-forwarded-for') ?? request.headers.get('x-real-ip'))
+    const rate = await checkRateLimitDistributed(`orders:create:${user.id}:${ip}`, 10, 15 * 60 * 1000)
+    if (!rate.allowed) {
+      return NextResponse.json({ error: 'Too many orders. Please wait.' }, { status: 429 })
     }
 
     const body = await request.json()

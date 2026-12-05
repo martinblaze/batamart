@@ -491,15 +491,15 @@ export default function MyShopPage() {
                       </div>
                       <div className="flex gap-2">
                         <button onClick={() => router.push(`/product/${product.id}`)}
-                          className="action-btn flex-1 flex items-center justify-center gap-1.5 py-2.5 bg-primary/10 hover:bg-primary/10 text-primary rounded-xl font-semibold text-xs">
+                          className="action-btn flex-1 flex items-center justify-center gap-1.5 py-2.5 bg-primary/10 hover:bg-primary/20 text-primary rounded-xl font-semibold text-xs">
                           <Eye className="w-3.5 h-3.5" /> View
                         </button>
                         <Link href={`/my-shop/edit/${product.id}`}
-                          className="action-btn px-3 py-2.5 bg-surface hover:bg-surface text-ink rounded-xl font-semibold text-xs">
+                          className="action-btn px-3 py-2.5 bg-surface hover:bg-surface/80 text-ink rounded-xl font-semibold text-xs">
                           Edit
                         </Link>
                         <button onClick={() => toggleActive(product.id, product.isActive)}
-                          className={`action-btn px-3 py-2.5 rounded-xl font-semibold text-xs ${product.isActive ? 'bg-warning/10 text-warning hover:bg-warning/10' : 'bg-success/10 text-success hover:bg-success/10'}`}>
+                          className={`action-btn px-3 py-2.5 rounded-xl font-semibold text-xs ${product.isActive ? 'bg-warning/10 text-warning hover:bg-warning/20' : 'bg-success/10 text-success hover:bg-success/20'}`}>
                           {product.isActive ? 'Pause' : 'Live'}
                         </button>
                         <button onClick={() => handleDelete(product.id, product.name)}

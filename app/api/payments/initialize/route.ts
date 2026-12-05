@@ -93,7 +93,7 @@ export async function POST(request: NextRequest) {
     const rate = await checkRateLimitDistributed(
       `payments:init:${user.id}:${ip}`,
       20,
-      15 * 60 * 60 * 1000,
+      15 * 60 * 1000,
       { requireDistributedInProduction: true },
     )
     if (!rate.allowed) {

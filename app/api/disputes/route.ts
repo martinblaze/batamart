@@ -5,6 +5,7 @@ import prisma from '@/lib/prisma'
 import { notifyDisputeOpened } from '@/lib/notification'
 import { DISPUTE_WINDOW_MS } from '@/lib/escrow'
 import { getUserFromRequest } from '@/lib/auth/auth'
+import { enforceJsonRequest, enforceSameOrigin } from '@/lib/security/request'
 
 // GET: Fetch user's disputes
 export async function GET(req: NextRequest) {
@@ -51,6 +52,11 @@ export async function GET(req: NextRequest) {
 
 // POST: Create a new dispute
 export async function POST(req: NextRequest) {
+  const jsonErr = enforceJsonRequest(req)
+  if (jsonErr) return jsonErr
+  const originErr = enforceSameOrigin(req)
+  if (originErr) return originErr
+
   try {
     const user = await getUserFromRequest(req)
     if (!user) {

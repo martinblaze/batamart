@@ -37,6 +37,10 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
     }
 
+    if (typeof newPassword !== 'string' || newPassword.length < 6 || newPassword.length > 128) {
+      return NextResponse.json({ error: 'Password must be 6–128 characters' }, { status: 400 })
+    }
+
     // Verify OTP (email-based only)
     const isValid = await verifyOTP(email, otpCode)
     if (!isValid) {

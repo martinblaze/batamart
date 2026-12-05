@@ -188,7 +188,7 @@ export default function ForgotPasswordPage() {
             Use a different email
           </button>
 
-          {!process.env.NEXT_PUBLIC_PRODUCTION && (
+          {process.env.NODE_ENV !== 'production' && !process.env.NEXT_PUBLIC_PRODUCTION && (
             <AuthNotice tone="warning">
               Development mode — the code is printed to your terminal.
             </AuthNotice>

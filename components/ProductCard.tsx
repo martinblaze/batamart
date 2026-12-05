@@ -74,7 +74,7 @@ export default function ProductCard({
   className?: string
   priority?: boolean
 }) {
-  const image = product.images?.[0] || '/placeholder.png'
+  const image = product.images?.[0] || '/images/marketing/empty-cart.webp'
   const rating = product.avgRating ?? product.seller?.avgRating ?? 0
   const price = product.priceDisplay || fmt(product.price)
   const stock = product.quantity ?? 0

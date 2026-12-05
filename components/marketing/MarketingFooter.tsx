@@ -39,6 +39,7 @@ const COLUMNS = [
 export function MarketingFooter() {
   const ref = useRef<HTMLElement>(null)
   const [year, setYear] = useState('')
+  const [loggedIn, setLoggedIn] = useState(false)
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -48,7 +49,10 @@ export function MarketingFooter() {
   const markY = useTransform(scrollYProgress, [0, 1], ['22%', '0%'])
 
   // Rendered client-side so a cached page can never show a stale year.
-  useEffect(() => setYear(String(new Date().getFullYear())), [])
+  useEffect(() => {
+    setYear(String(new Date().getFullYear()))
+    setLoggedIn(!!localStorage.getItem('token'))
+  }, [])
 
   return (
     <footer ref={ref} className="mk-ink relative overflow-hidden">
@@ -67,13 +71,22 @@ export function MarketingFooter() {
                 what you need, and let the delivery flow handle the rest.
               </p>
               <div className="mt-10 flex flex-wrap items-center gap-8">
-                <MagneticButton href="/signup" variant="blue">
-                  Create free account
-                  <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2} />
-                </MagneticButton>
-                <Link href="/marketplace" className="mk-mono opacity-60 hover:opacity-100 transition-opacity">
-                  Browse first
-                </Link>
+                {loggedIn ? (
+                  <MagneticButton href="/marketplace" variant="blue">
+                    Go to marketplace
+                    <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2} />
+                  </MagneticButton>
+                ) : (
+                  <>
+                    <MagneticButton href="/signup" variant="blue">
+                      Create free account
+                      <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2} />
+                    </MagneticButton>
+                    <Link href="/marketplace" className="mk-mono opacity-60 hover:opacity-100 transition-opacity">
+                      Browse first
+                    </Link>
+                  </>
+                )}
               </div>
               <div className="max-w-[26rem]">
                 <AndroidAppCtaFooter />

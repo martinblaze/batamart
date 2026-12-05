@@ -1,5 +1,6 @@
 // lib/auth/auth.ts
 
+import crypto from 'crypto'
 import { sendEmail, configuredProviders } from '@/lib/email/sendEmail'
 import jwt from 'jsonwebtoken'
 import bcrypt from 'bcryptjs'
@@ -42,7 +43,7 @@ export function formatPhone(phone: string): string {
 }
 
 export function generateOTP(): string {
-  return Math.floor(100000 + Math.random() * 900000).toString()
+  return crypto.randomInt(100000, 999999).toString()
 }
 
 export async function createOTP(email: string): Promise<string> {

@@ -481,6 +481,8 @@ function SignupForm() {
         localStorage.setItem('userName', data.user.name)
         localStorage.setItem('userRole', data.user.role)
         localStorage.setItem('userId',   data.user.id)
+        document.cookie = `token=${data.token}; path=/; SameSite=Lax; Secure; max-age=${60 * 60 * 24 * 7}`
+        window.dispatchEvent(new Event('auth-change'))
         const redirectTo = searchParams.get('redirect')
         router.push(redirectTo && redirectTo.startsWith('/') ? redirectTo : '/marketplace')
       } else {
@@ -637,7 +639,7 @@ function SignupForm() {
                   localStorage.setItem('userName', data.user.name)
                   localStorage.setItem('userRole', data.user.role || '')
                   localStorage.setItem('userId', data.user.id)
-                  document.cookie = `token=${data.token}; path=/; SameSite=Lax; max-age=${60 * 60 * 24 * 7}`
+                  document.cookie = `token=${data.token}; path=/; SameSite=Lax; Secure; max-age=${60 * 60 * 24 * 7}`
                   window.dispatchEvent(new Event('auth-change'))
                   const redirectTo = searchParams.get('redirect')
                   window.location.href = redirectTo && redirectTo.startsWith('/') ? redirectTo : '/marketplace'

@@ -182,6 +182,7 @@ export async function PATCH(
 
     const isBuyer  = existingOrder.buyerId  === user.id;
     const isSeller = existingOrder.sellerId === user.id;
+    const isRider  = user.role === 'RIDER';
     const isRider  = existingOrder.riderId  === user.id;
     const isAdmin  = user.role === 'ADMIN';
 
@@ -219,6 +220,12 @@ export async function PATCH(
         (isSeller && (
           (currentStatus === 'PENDING' && nextStatus === 'PROCESSING') ||
           (currentStatus === 'RIDER_ASSIGNED' && nextStatus === 'PICKED_UP')
+        )) ||
+        (isRider && (
+          (currentStatus === 'PICKED_UP' && nextStatus === 'AT_HUB') ||
+          (currentStatus === 'AT_HUB' && nextStatus === 'PACKED') ||
+          (currentStatus === 'PACKED' && nextStatus === 'ON_THE_WAY') ||
+          (currentStatus === 'ON_THE_WAY' && nextStatus === 'DELIVERED')
         )) ||
         (isBuyer && (
           currentStatus === 'DELIVERED' && nextStatus === 'COMPLETED'

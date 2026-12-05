@@ -209,9 +209,8 @@ export default function CheckoutPage() {
     </div>
   )
 
-  // ── FIX: Delivery fee is ₦800 per unique seller (server remains source of truth). ──
   const uniqueSellers = Math.max(1, new Set(cartItems.map(item => item.sellerId)).size)
-  const fallbackDeliveryFee = uniqueSellers * 800
+  const fallbackDeliveryFee = uniqueSellers * 1200
   const deliveryFee   = serverDeliveryFee ?? fallbackDeliveryFee
   const subtotal      = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0)
   const totalAmount   = subtotal + deliveryFee
@@ -496,7 +495,7 @@ export default function CheckoutPage() {
               <button
                 onClick={handlePayment}
                 disabled={loading || !paymentsStatusLoaded || !paymentsEnabled || !deliverySuitabilityConfirmed}
-                className="w-full flex items-center justify-center gap-2.5 pay-cta disabled:opacity-50 disabled:cursor-not-allowed py-4 rounded-xl font-black text-base shadow-lg shadow-primary/25 hover:shadow-xl transition-all active:scale-[0.98]"
+                className="w-full flex items-center justify-center gap-2.5 bg-primary text-white disabled:opacity-50 disabled:cursor-not-allowed py-4 rounded-xl font-black text-base shadow-lg shadow-primary/25 hover:shadow-xl transition-all active:scale-[0.98]"
               >
                 {loading ? (
                   <><Loader2 className="w-5 h-5 animate-spin" /> Processing...</>
@@ -514,7 +513,7 @@ export default function CheckoutPage() {
                   ? 'Checking payment status. Please wait a moment.'
                   : !paymentsEnabled
                   ? 'Payments are currently disabled by the admin. Please try again later.'
-                  : "By paying, you agree to BATAMART's Terms of Service. Payment secured by Paystack."}
+                  : "By paying, you agree to BATAMART's Terms of Service. Payment secured by Flutterwave."}
               </p>
 
               <div className="mt-5 pt-4 border-t border-gray-50 flex items-center justify-center gap-4">

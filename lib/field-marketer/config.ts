@@ -6,10 +6,11 @@ export const FIELD_MARKETER_MIN_WITHDRAWAL = 5_000
 export async function generateUniqueMarketerCode(
   exists: (code: string) => Promise<boolean>,
 ): Promise<string> {
+  const { randomInt } = require('crypto')
   const CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
   for (let attempt = 0; attempt < 10; attempt++) {
     let suffix = ''
-    for (let i = 0; i < 6; i++) suffix += CHARS[Math.floor(Math.random() * CHARS.length)]
+    for (let i = 0; i < 6; i++) suffix += CHARS[randomInt(CHARS.length)]
     const code = `FM${suffix}`
     if (!(await exists(code))) return code
   }
