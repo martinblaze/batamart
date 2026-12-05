@@ -64,6 +64,22 @@ const VALUES = [
   },
 ]
 
+const TEAM = [
+  {
+    name: 'Oka Confidence Chinedu',
+    role: 'Founder & CEO',
+    image: '/images/Partners/CEO.jpeg',
+    bio: 'A 400-level Political Science student at Nnamdi Azikiwe University (UNIZIK) whose entrepreneurial journey began cooking and selling food to students in 200-level. That hands-on experience with the challenges student entrepreneurs face — reaching customers, gaining visibility, growing without a physical storefront — became the seed that grew into BataMart. Today, he leads BataMart\'s vision, business strategy, operations, partnerships and growth, with the ambition of building a platform that becomes an essential part of campus life across Nigerian universities.',
+  },
+  {
+    name: 'Chinedu-Ihim Martin Chidozie',
+    alias: 'Martin Blaze',
+    role: 'CTO',
+    image: '/images/Partners/CTO.jpeg',
+    bio: 'A 400-level Electronics and Computer Engineering student, software developer and technology enthusiast passionate about building innovative solutions that solve real-world problems. As CTO, he focuses on leveraging technology to simplify commerce, empower local vendors, and make shopping more accessible — transforming ideas into practical digital products that create opportunities and meaningful impact.',
+  },
+]
+
 const FEATURES = [
   {
     icon: ShieldCheck,
@@ -248,6 +264,50 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* ═══ TEAM ══════════════════════════════════════════════════════ */}
+      <section className="mk-ink mk-section relative">
+        <Rules />
+        <div className="mk-shell relative z-10">
+          <SectionHead
+            index="05"
+            eyebrow="The team"
+            lines={['The people', 'behind the platform']}
+          />
+
+          <div className="mt-[clamp(3rem,6vw,5rem)] grid gap-12 md:grid-cols-2 lg:gap-16">
+            {TEAM.map((member, i) => (
+              <Reveal key={member.name} delay={i * 0.12}>
+                <article className="group">
+                  <div className="relative aspect-[3/4] w-full max-w-[400px] overflow-hidden rounded-sm">
+                    <ImageReveal
+                      src={member.image}
+                      alt={`Portrait of ${member.name}`}
+                      className="aspect-[3/4] w-full"
+                    />
+                  </div>
+                  <div className="mt-7">
+                    <span className="mk-mono mk-accent text-[0.82rem] block">
+                      {member.role}
+                    </span>
+                    <h3 className="mk-h3 mt-2 text-[clamp(1.2rem,2vw,1.6rem)]">
+                      {member.name}
+                    </h3>
+                    {'alias' in member && member.alias && (
+                      <p className="mk-mono opacity-50 mt-1 text-[0.82rem]">
+                        a.k.a. {member.alias}
+                      </p>
+                    )}
+                    <p className="mk-body mt-4 text-[0.94rem] max-w-[48ch]">
+                      {member.bio}
+                    </p>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <CurveDivider from="ink" to="paper" glow />
 
       {/* ═══ FEATURES ══════════════════════════════════════════════════ */}
@@ -255,7 +315,7 @@ export default function AboutPage() {
         <div className="mk-shell">
           <div className="flex flex-wrap items-end justify-between gap-8">
             <SectionHead
-              index="05"
+              index="06"
               eyebrow="What you get"
               lines={['The parts that', 'make it work']}
             />
