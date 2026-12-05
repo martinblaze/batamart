@@ -18,6 +18,9 @@ analyzer:
     # about firebase_messaging's tests rather than anything in this project.
     # Invisible on Windows, because build/ios/ cannot be produced there.
     - build/**
+    - android/**
+    - ios/**
+    - web/**
 
 linter:
   # The lint rules applied to this project can be customized in the

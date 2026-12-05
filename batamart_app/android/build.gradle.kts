@@ -19,6 +19,17 @@ subprojects {
     project.evaluationDependsOn(":app")
 }
 
+// Release-build lint ("lintVital") crashes with NoSuchMethodError inside
+// Android lint's Kotlin analyser on this AGP/Kotlin combo. It is a check, not
+// part of producing the APK, so skip it.
+subprojects {
+    tasks.configureEach {
+        if (name.startsWith("lintVital")) {
+            enabled = false
+        }
+    }
+}
+
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }

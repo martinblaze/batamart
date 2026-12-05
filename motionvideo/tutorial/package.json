@@ -1,0 +1,18 @@
+{
+  "name": "batamart-tutorial-video",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "frames": "remotion render src/index.ts Tutorial seq --sequence --muted --image-format=png --scale=1.875"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.250",
+    "@remotion/google-fonts": "4.0.250",
+    "@remotion/layout-utils": "4.0.250",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.250"
+  },
+  "devDependencies": { "@types/react": "18.3.3", "typescript": "5.5.4" }
+}

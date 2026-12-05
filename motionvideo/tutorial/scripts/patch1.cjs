@@ -1,0 +1,27 @@
+const fs = require('fs')
+let s = fs.readFileSync('src/timeline.js', 'utf8')
+const rep = (a, b) => { if (!s.includes(a)) console.log('MISSING:', a.slice(0, 70)); s = s.split(a).join(b) }
+// D1: swap to OTP after the camera has moved
+rep("one(182, 's2_empty', 'slide'),", "one(188, 's2_empty', 'slide'),")
+rep("[172, 1.6, 195, 735], [188, 1.6, 195, 735],\n    [196, 1.8, 195, 275], [252, 1.8, 195, 285],", "[172, 1.6, 195, 735], [184, 1.6, 195, 735],\n    [190, 1.8, 195, 275], [252, 1.8, 195, 285],")
+rep("[176, 195, 743], [184, 195, 743], [194, 56, 240]", "[176, 195, 743], [186, 195, 743], [196, 56, 240]")
+// D2: swap to the password screen after the camera has moved
+rep("one(124, 's4_empty', 'slide'),", "one(130, 's4_empty', 'slide'),")
+rep("[108, 1.5, 198, 735], [126, 1.5, 198, 735], [132, 1.7, 195, 265]", "[108, 1.5, 198, 735], [124, 1.5, 198, 735], [132, 1.7, 195, 265]")
+rep("[104, 198, 777], [124, 198, 777],\n    [134, 195, 243]", "[104, 198, 777], [126, 198, 777],\n    [136, 195, 243]")
+// shorter captions, contiguous so the toast never goes blank
+rep("[8, 58, 'STEP 1 OF 4', 'Choose your campus'],\n    [66, 178,", "[8, 58, 'STEP 1 OF 4', 'Choose your campus'],\n    [58, 178,")
+rep("[184, 258, 'STEP 1 OF 4', 'Verify your email']", "[178, 258, 'STEP 1 OF 4', 'Verify your email']")
+rep("[44, 122, 'STEP 2 OF 4', 'Add your lodge and room'],\n    [126, 238, 'STEP 2 OF 4', 'Set a username and password']", "[42, 122, 'STEP 2 OF 4', 'Add lodge and room'],\n    [122, 238, 'STEP 2 OF 4', 'Create your password']")
+rep("[6, 42, 'STEP 2 OF 4', 'Pick your area']", "[6, 42, 'STEP 2 OF 4', 'Pick your area']")
+rep("[58, 112, 'STEP 3 OF 4', 'Browse the marketplace'],\n    [114, 150,", "[56, 112, 'STEP 3 OF 4', 'Browse the marketplace'],\n    [112, 150,")
+rep("[152, 208, 'STEP 3 OF 4', 'Open a product']", "[150, 208, 'STEP 3 OF 4', 'Open a product']")
+rep("[6, 60, 'STEP 4 OF 4', 'Add a note for the seller'],\n    [62, 102,", "[6, 60, 'STEP 4 OF 4', 'Note to the seller'],\n    [60, 102,")
+rep("[104, 130, 'STEP 4 OF 4', 'Review your cart'],\n    [134, 184, 'STEP 4 OF 4', 'Check your delivery address'],\n    [186, 236,", "[102, 130, 'STEP 4 OF 4', 'Review your cart'],\n    [130, 184, 'STEP 4 OF 4', 'Confirm your address'],\n    [184, 236,")
+fs.writeFileSync('src/timeline.js', s)
+let p = fs.readFileSync('src/Promo.tsx', 'utf8')
+p = p.replace("width: 410, height: 98", "width: 430, height: 98").replace("fontSize: 23, fontWeight: 700, display: 'block', lineHeight: 1.15", "fontSize: 22, fontWeight: 700, display: 'block', lineHeight: 1.15")
+p = p.replace("fontSize: 17, fontWeight: 600, letterSpacing: 1.2, color: BLUE", "fontSize: 21, fontWeight: 600, letterSpacing: 1.2, color: BLUE")
+fs.writeFileSync('src/Promo.tsx', p)
+let b = fs.readFileSync('scripts/make-backdrops.cjs', 'utf8').replace('fill-opacity="0.45"', 'fill-opacity="0.14"')
+fs.writeFileSync('scripts/make-backdrops.cjs', b)
