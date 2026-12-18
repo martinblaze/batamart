@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/api/api_client.dart';
+import '../../../core/motion/motion.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_palette.dart';
@@ -68,7 +69,7 @@ class MyShopScreen extends ConsumerWidget {
               Text(
                 'Overview',
                 style: AppTypography.display(size: 16, weight: FontWeight.w700),
-              ),
+              ).enter(),
               const SizedBox(height: AppSpacing.sm),
               Row(
                 children: [
@@ -94,12 +95,12 @@ class MyShopScreen extends ConsumerWidget {
                     ),
                   ),
                 ],
-              ),
+              ).enter(index: 1),
               const SizedBox(height: AppSpacing.xl),
               Text(
                 'Manage Products',
                 style: AppTypography.display(size: 16, weight: FontWeight.w700),
-              ),
+              ).enter(index: 2),
               const SizedBox(height: AppSpacing.sm),
               ListTile(
                 contentPadding: EdgeInsets.zero,
@@ -138,7 +139,7 @@ class MyShopScreen extends ConsumerWidget {
               Text(
                 'Events & tickets',
                 style: AppTypography.display(size: 16, weight: FontWeight.w700),
-              ),
+              ).enter(index: 3),
               const SizedBox(height: AppSpacing.sm),
               ListTile(
                 contentPadding: EdgeInsets.zero,

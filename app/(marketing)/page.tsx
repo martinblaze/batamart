@@ -39,6 +39,7 @@ const TICKER = [
   'Campus rider network',
   '48-hour dispute window',
   'Student to student',
+  'SUG official partner',
 ]
 
 const CATEGORIES = [

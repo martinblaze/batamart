@@ -4,6 +4,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/haptics/haptics.dart';
+import '../../../core/motion/motion.dart';
 import '../../../core/settings/app_settings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_palette.dart';
@@ -33,7 +34,7 @@ class SettingsScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.lg),
         children: [
-          const _SectionLabel('Account'),
+          const _SectionLabel('Account').enter(),
           Builder(
             builder: (context) {
               final username = ref.watch(authControllerProvider).user?.username;
@@ -55,7 +56,7 @@ class SettingsScreen extends ConsumerWidget {
             },
           ),
           const SizedBox(height: AppSpacing.lg),
-          const _SectionLabel('Appearance'),
+          const _SectionLabel('Appearance').enter(index: 1),
           _SettingsTile(
             icon: LucideIcons.moon,
             title: 'Dark Mode',
@@ -69,7 +70,7 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.lg),
-          const _SectionLabel('Notifications'),
+          const _SectionLabel('Notifications').enter(index: 2),
           _SettingsTile(
             icon: LucideIcons.bell,
             title: 'Push Notifications',
@@ -90,13 +91,13 @@ class SettingsScreen extends ConsumerWidget {
             const NotificationPreferencesSection(),
           ],
           const SizedBox(height: AppSpacing.lg),
-          const _SectionLabel('Help and legal'),
+          const _SectionLabel('Help and legal').enter(index: 3),
           _LinkTile(icon: LucideIcons.lifeBuoy, title: 'Contact support', path: '/contact'),
           _LinkTile(icon: LucideIcons.info, title: 'About BataMart', path: '/about'),
           _LinkTile(icon: LucideIcons.fileText, title: 'Terms of service', path: '/terms'),
           _LinkTile(icon: LucideIcons.shield, title: 'Privacy policy', path: '/privacy'),
           const SizedBox(height: AppSpacing.lg),
-          const _SectionLabel('Feedback'),
+          const _SectionLabel('Feedback').enter(index: 4),
           _SettingsTile(
             icon: LucideIcons.vibrate,
             title: 'Haptic Feedback',

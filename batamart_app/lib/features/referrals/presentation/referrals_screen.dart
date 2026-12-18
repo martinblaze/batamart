@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../core/motion/motion.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -44,7 +45,7 @@ class ReferralsScreen extends ConsumerWidget {
               Text(
                 'Your Referral Code',
                 style: TextStyle(color: context.palette.inkSecondary),
-              ),
+              ).enter(),
               const SizedBox(height: 4),
               Row(
                 children: [
@@ -79,12 +80,12 @@ class ReferralsScreen extends ConsumerWidget {
                         'Join BataMart with my code ${info.referralCode}: ${info.referralLink}',
                   ),
                 ),
-              ),
+              ).enter(index: 1),
               const SizedBox(height: AppSpacing.xl),
               const Text(
                 'Referrals Stats',
                 style: TextStyle(fontWeight: FontWeight.w700),
-              ),
+              ).enter(index: 2),
               const SizedBox(height: AppSpacing.sm),
               Row(
                 children: [
@@ -103,12 +104,12 @@ class ReferralsScreen extends ConsumerWidget {
                     ),
                   ),
                 ],
-              ),
+              ).enter(index: 3),
               const SizedBox(height: AppSpacing.xl),
               const Text(
                 'Recent Referrals',
                 style: TextStyle(fontWeight: FontWeight.w700),
-              ),
+              ).enter(index: 4),
               const SizedBox(height: AppSpacing.sm),
               for (final referral in info.referrals.take(10))
                 ListTile(

@@ -122,7 +122,7 @@ class MarketplaceHomeScreen extends ConsumerWidget {
       child: ListView(
         padding: const EdgeInsets.all(AppSpacing.lg),
         children: [
-          _SearchBar(onTap: () => context.push(AppRoutes.search)),
+          _SearchBar(onTap: () => context.push(AppRoutes.search)).enter(),
           const LiveTopStrip(),
           const SizedBox(height: AppSpacing.lg),
 
@@ -157,14 +157,14 @@ class MarketplaceHomeScreen extends ConsumerWidget {
               category: category,
               sortBy: 'price_asc',
             ),
-          ),
+          ).enter(index: 1),
           const SizedBox(height: AppSpacing.section),
           const _CampaignBanner().enter(),
           const SizedBox(height: AppSpacing.section),
           const LiveRails(),
           const FlashPicks(),
           const SizedBox(height: AppSpacing.section),
-          const _TrustStrip(),
+          const _TrustStrip().enter(index: 2),
           const SizedBox(height: AppSpacing.section),
           const LiveStatsLine(),
           feedAsync.when(

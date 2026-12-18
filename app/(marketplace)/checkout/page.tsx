@@ -480,6 +480,17 @@ export default function CheckoutPage() {
                   <p className="text-xs font-bold text-amber-800">Order notes will be sent to seller(s)</p>
                 </div>
               )}
+              {cartItems.some(item => item.isNonRefundable) && (
+                <div className="flex items-start gap-2 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-3 mb-4">
+                  <AlertCircle className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
+                  <div className="text-xs text-amber-800 font-semibold leading-relaxed">
+                    <p className="font-bold mb-1">Non-refundable items in your cart</p>
+                    <p>
+                      {cartItems.filter(i => i.isNonRefundable).map(i => i.name).join(', ')} cannot be returned or refunded after purchase. By proceeding, you accept the no-return policy on these items.
+                    </p>
+                  </div>
+                </div>
+              )}
               <label className="flex items-start gap-2 bg-red-50 border border-red-100 rounded-xl px-3.5 py-3 mb-4">
                 <input
                   type="checkbox"

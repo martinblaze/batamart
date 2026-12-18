@@ -332,7 +332,7 @@ export async function createOrders(
       const order = await prisma.$transaction(async (tx) => {
         const seller = await tx.user.findUnique({
           where:  { id: sellerId },
-          select: { pendingBalance: true },
+          select: { pendingBalance: true, availableBalance: true, isReseller: true, resellerStatus: true },
         })
         if (!seller) throw new Error(`Seller not found: ${sellerId}`)
 
@@ -441,26 +441,65 @@ export async function createOrders(
           }
         }
 
-        // Credit seller's pending (escrow) balance
+        // Credit seller balance — resellers get 70% immediately, 30% held in escrow
         const sellerShare        = Number(orderFees.sellerShare)
         const sellerPendingBalance = Number(seller.pendingBalance ?? 0)
+        const sellerAvailableBalance = Number(seller.availableBalance ?? 0)
+        const isApprovedReseller = seller.isReseller && seller.resellerStatus === 'APPROVED'
+        const hasNonRefundableItems = sellerItems.some(item => item.isNonRefundable)
 
-        await tx.user.update({
-          where: { id: sellerId },
-          data:  { pendingBalance: { increment: sellerShare } },
-        })
+        if (isApprovedReseller && hasNonRefundableItems) {
+          const immediateRelease = Math.round(sellerShare * 0.7 * 100) / 100
+          const escrowHold = Math.round((sellerShare - immediateRelease) * 100) / 100
+
+          await tx.user.update({
+            where: { id: sellerId },
+            data: {
+              availableBalance: { increment: immediateRelease },
+              pendingBalance: { increment: escrowHold },
+            },
+          })
+
+          await tx.transaction.createMany({
+            data: [
+              {
+                userId:        sellerId,
+                type:          'CREDIT',
+                amount:        immediateRelease,
+                description:   `Reseller 70% release for: ${itemsList} (Order: ${orderNumber})`,
+                reference:     `${orderNumber}-RESELLER-70`,
+                balanceBefore: sellerAvailableBalance,
+                balanceAfter:  sellerAvailableBalance + immediateRelease,
+              },
+              {
+                userId:        sellerId,
+                type:          'ESCROW',
+                amount:        escrowHold,
+                description:   `Reseller 30% escrow for: ${itemsList} (Order: ${orderNumber})`,
+                reference:     `${orderNumber}-RESELLER-30-ESCROW`,
+                balanceBefore: sellerPendingBalance,
+                balanceAfter:  sellerPendingBalance + escrowHold,
+              },
+            ],
+          })
+        } else {
+          await tx.user.update({
+            where: { id: sellerId },
+            data:  { pendingBalance: { increment: sellerShare } },
+          })
+        }
 
         await tx.transaction.createMany({
           data: [
-            {
+            ...(!isApprovedReseller || !hasNonRefundableItems ? [{
               userId:        sellerId,
-              type:          'ESCROW',
+              type:          'ESCROW' as const,
               amount:        sellerShare,
               description:   `Escrow held for: ${itemsList} (Order: ${orderNumber})`,
               reference:     `${orderNumber}-SELLER-ESCROW`,
               balanceBefore: sellerPendingBalance,
               balanceAfter:  sellerPendingBalance + sellerShare,
-            },
+            }] : []),
             // Wallet payments write their own ledger row (with real balances)
             // in app/api/payments/wallet-pay/route.ts.
             ...(paymentMethod === 'WALLET' ? [] : [{

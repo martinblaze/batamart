@@ -9,7 +9,7 @@ import { PageIntro } from '@/components/marketing/ui'
 import { Reveal } from '@/components/marketing/motion'
 
 const IMG = '/images/marketing'
-const LAST_UPDATED = 'October 2026'
+const LAST_UPDATED = 'December 2026'
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
@@ -141,6 +141,54 @@ const SECTIONS: LegalSection[] = [
           Holding settlement until the order completes and the dispute window
           closes is what makes it safe to buy from someone you have never met.
           It is the single rule the rest of the marketplace depends on.
+        </LegalNote>
+      </>
+    ),
+  },
+  {
+    id: 'resellers',
+    title: 'Reseller programme',
+    summary:
+      'Resellers source products externally and sell on campus. Different payment and return rules apply.',
+    body: (
+      <>
+        <p className="font-medium text-[#0B0B0D]">What is a reseller?</p>
+        <p>
+          A reseller is a seller who sources products from outside the campus and sells them through BataMart.
+          Reseller accounts require additional verification and admin approval before reseller features are activated.
+        </p>
+
+        <p className="font-medium text-[#0B0B0D] mt-9">Verification requirements</p>
+        <LegalList
+          items={[
+            { text: 'Upload a valid UNIZIK GS ID card or departmental ID card.' },
+            { text: 'Provide contact access for identity verification (optional but recommended).' },
+            { text: 'Reseller applications are reviewed and approved by BataMart administrators. Approval may take up to 48 hours.' },
+          ]}
+        />
+
+        <p className="font-medium text-[#0B0B0D] mt-9">Payment structure (70/30 split)</p>
+        <LegalList
+          items={[
+            { text: '70% of the seller share is released to the reseller immediately after a buyer pays, so the reseller can purchase and prepare the item.' },
+            { text: 'The remaining 30% is held in escrow and released instantly after the buyer confirms delivery.' },
+            { text: 'This split applies only to products marked as non-refundable by an approved reseller.' },
+          ]}
+        />
+
+        <p className="font-medium text-[#0B0B0D] mt-9">Non-refundable policy</p>
+        <LegalList
+          items={[
+            { text: 'Products listed by approved resellers are marked as non-refundable.' },
+            { text: 'Non-refundable items cannot be returned or refunded after purchase.' },
+            { text: 'Buyers are clearly informed at product listing level and again at checkout that the item is non-refundable.' },
+            { text: 'Disputes on non-refundable items are limited to cases where the product delivered is significantly different from the listing.' },
+          ]}
+        />
+
+        <LegalNote title="Reseller badge">
+          Approved resellers receive a verified reseller badge on their profile and product listings.
+          Reseller products may receive additional visibility in marketplace recommendations.
         </LegalNote>
       </>
     ),

@@ -477,7 +477,9 @@ export async function GET(request: NextRequest) {
       universityId: user.universityId,
     }
 
+    const nonRefundable = (searchParams.get('nonRefundable') || '').toLowerCase() === 'true'
     if (inStock) where.quantity = { gt: 0 }
+    if (nonRefundable) where.isNonRefundable = true
     if (sellerId) where.sellerId = sellerId
     if (categoryKey && categoryKey !== 'all') {
       const categoryValues = getCategoryQueryValues(requestedCategoryKey || CATEGORY_TREE[categoryKey]?.label || '')
@@ -552,6 +554,8 @@ export async function GET(request: NextRequest) {
           avgRating: true,
           trustLevel: true,
           completedOrders: true,
+          isReseller: true,
+          resellerStatus: true,
         },
       },
       variants: true,

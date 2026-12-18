@@ -653,6 +653,7 @@ const TRUST_POINTS = [
   { icon: Gift, title: 'Referral rewards', desc: 'Invite friends and earn rewards when they join and buy' },
   { icon: Package, title: 'Order tracking', desc: 'Track order status from confirmation to delivery' },
   { icon: Bell, title: 'Smart notifications', desc: 'Get updates on orders, referrals, and account activity' },
+  { icon: Award, title: 'SUG official partner', desc: 'Recognized and endorsed by UNIZIK Students\' Union Government' },
 ]
 
 // ── Study essentials quick links ────────────────────────────────────────────
@@ -2172,6 +2173,17 @@ export default function MarketplacePage() {
                 onSeeAll={() => router.push('/most-bought')}
                 title="People Like You Bought"
                 subtitle="Popular with students who shop like you"
+              />
+            )}
+
+            {/* ── Non-Refundable / Reseller Items ── */}
+            {allProducts.filter(p => p.isNonRefundable).length > 0 && (
+              <BestSellersRow
+                products={allProducts.filter(p => p.isNonRefundable).slice(0, 12)}
+                onProductClick={handleProductClick}
+                onSeeAll={() => router.push('/marketplace?nonRefundable=true')}
+                title="Non-Refundable Deals"
+                subtitle="Final sale items from verified resellers — great prices, no returns"
               />
             )}
 

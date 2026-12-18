@@ -31,7 +31,45 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Update user role to SELLER
+    const body = await request.json().catch(() => ({}))
+    const isReseller = body.isReseller === true
+
+    if (isReseller) {
+      if (!body.resellerIdDocument || typeof body.resellerIdDocument !== 'string') {
+        return NextResponse.json(
+          { error: 'Reseller verification requires an ID document upload' },
+          { status: 400 }
+        )
+      }
+
+      const contacts = Array.isArray(body.resellerContacts) ? body.resellerContacts : []
+
+      const updatedUser = await prisma.user.update({
+        where: { id: user.id },
+        data: {
+          role: 'SELLER',
+          isReseller: true,
+          resellerStatus: 'PENDING',
+          resellerIdDocument: body.resellerIdDocument,
+          resellerContacts: contacts.length > 0 ? contacts : undefined,
+          resellerAppliedAt: new Date(),
+        },
+      })
+
+      return NextResponse.json({
+        success: true,
+        message: 'Reseller application submitted! Your account is pending admin approval. You can sell regular items while you wait.',
+        resellerStatus: 'PENDING',
+        user: {
+          id: updatedUser.id,
+          name: updatedUser.name,
+          role: updatedUser.role,
+          isReseller: updatedUser.isReseller,
+          resellerStatus: updatedUser.resellerStatus,
+        },
+      })
+    }
+
     const updatedUser = await prisma.user.update({
       where: { id: user.id },
       data: { role: 'SELLER' },

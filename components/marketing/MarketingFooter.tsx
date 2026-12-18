@@ -115,7 +115,12 @@ export function MarketingFooter() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col md:flex-row md:items-center md:justify-between gap-5 pt-8 border-t border-[rgba(240,236,228,0.14)]">
+        <div className="mt-10 flex items-center gap-3 pt-8 border-t border-[rgba(240,236,228,0.14)]">
+          <img src="/images/Partners/SUG-partnership.jpg" alt="SUG × BataMart" className="w-8 h-8 rounded-full object-cover" />
+          <span className="mk-mono opacity-60 text-[0.7rem]">Official partner of UNIZIK Students&apos; Union Government</span>
+        </div>
+
+        <div className="mt-5 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
           <p className="mk-mono opacity-40">
             © {year || '2026'} BataMart — built for university students
           </p>

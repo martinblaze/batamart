@@ -1,7 +1,7 @@
 'use client'
 
 import LoadedImage from '@/components/LoadedImage'
-import { BadgeCheck, Flame, Heart, MapPin, Star, Truck } from 'lucide-react'
+import { BadgeCheck, Flame, Heart, MapPin, ShieldOff, Star, Truck } from 'lucide-react'
 import { Badge } from '@/components/ui/Badge'
 import WishlistHeart from '@/components/WishlistHeart'
 import { CAMPAIGNS, isCampaignActive } from '@/lib/campaigns'
@@ -30,6 +30,7 @@ type ProductCardProduct = {
   subcategoryKey?: string | null
   variantId?: string
   selectedVariants?: Record<string, string>
+  isNonRefundable?: boolean
 }
 
 function fmt(price: number) {
@@ -89,6 +90,7 @@ export default function ProductCard({
   const flags = (
     <>
       <div className="ui-tile__flags">
+        {product.isNonRefundable && <Badge status="danger" icon={ShieldOff}>No returns</Badge>}
         {campaignLabel && <Badge status="campaign" icon={Heart}>{campaignLabel}</Badge>}
         {product.isHot && <Badge status="warning" icon={Flame}>Hot</Badge>}
         {product.isNew && <Badge status="ink">New</Badge>}

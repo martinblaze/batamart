@@ -96,6 +96,12 @@ model User {
   availableBalance         Decimal             @default(0) @db.Decimal(12, 2)
   isRiderVerified          Boolean             @default(false)
   riderIdDocument          String?
+  isReseller               Boolean             @default(false)
+  resellerStatus           ResellerStatus      @default(NONE)
+  resellerIdDocument       String?
+  resellerContacts         Json?
+  resellerAppliedAt        DateTime?
+  resellerApprovedAt       DateTime?
   isAvailable              Boolean             @default(true)
   createdAt                DateTime            @default(now())
   updatedAt                DateTime            @updatedAt
@@ -158,6 +164,8 @@ model User {
 
   @@index([role])
   @@index([trustLevel])
+  @@index([isReseller])
+  @@index([resellerStatus])
   @@index([isSuspended])
   @@index([isDeleted])
   @@index([createdAt])
@@ -234,6 +242,7 @@ model Product {
   hotScore                 Int                     @default(0)
   isFlagged                Boolean                 @default(false)
   flagReason               String?
+  isNonRefundable          Boolean                 @default(false)
   campaignTag              String? // seasonal promo tag, e.g. "GIRLFRIENDS_DAY" — reused across future campaigns
   campaignExpiresAt        DateTime? // campaign badge auto-hides after this date
   cartItems                CartItem[]
@@ -269,6 +278,7 @@ model Product {
   @@index([isHot, universityId])
   @@index([moderationStatus, createdAt])
   @@index([campaignTag])
+  @@index([isNonRefundable])
   @@schema("public")
 }
 
@@ -945,6 +955,15 @@ enum UserRole {
   SELLER
   RIDER
   ADMIN
+
+  @@schema("public")
+}
+
+enum ResellerStatus {
+  NONE
+  PENDING
+  APPROVED
+  REJECTED
 
   @@schema("public")
 }

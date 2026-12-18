@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/motion/motion.dart';
 import '../../../core/theme/app_typography.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -73,7 +74,7 @@ class WalletBody extends ConsumerWidget {
               label: balanceLabel,
               pendingLabel: pendingLabel,
               onWithdraw: () => showWithdrawSheet(context, ref),
-            ),
+            ).enter(),
             if (wallet.marketingBalance != null) ...[
               const SizedBox(height: AppSpacing.md),
               Container(

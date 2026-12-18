@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowUpRight, Package, ShieldCheck, Truck, Users } from 'lucide-react'
+import { ArrowUpRight, Award, Handshake, Package, ShieldCheck, Truck, Users } from 'lucide-react'
 
 import { MagneticButton } from '@/components/marketing/MagneticButton'
 import { CurveDivider } from '@/components/marketing/CurveDivider'
@@ -308,6 +308,69 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* ═══ PARTNERSHIP ════════════════════════════════════════════════ */}
+      <section className="mk-ink mk-section relative overflow-hidden">
+        <Rules />
+        <div className="mk-shell relative z-10">
+          <SectionHead
+            index="06"
+            eyebrow="Our partner"
+            lines={['Partnered with', 'UNIZIK SUG']}
+          />
+
+          <div className="mt-[clamp(3rem,6vw,5rem)] grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16 items-center">
+            <Reveal>
+              <div className="relative mx-auto max-w-[400px] lg:max-w-none">
+                <ImageReveal
+                  src="/images/Partners/SUG-partnership.jpg"
+                  alt="BataMart × UNIZIK Students' Union Government partnership seal"
+                  className="aspect-square w-full"
+                />
+              </div>
+            </Reveal>
+            <div>
+              <Reveal delay={0.1}>
+                <div className="flex items-center gap-3 mb-6">
+                  <Handshake className="w-6 h-6 mk-accent" strokeWidth={1.5} />
+                  <span className="mk-mono mk-accent text-[0.82rem]">Official partnership</span>
+                </div>
+                <h3 className="mk-h3 text-[clamp(1.3rem,2.4vw,1.8rem)] max-w-[22ch] leading-[1.3]">
+                  Recognized by UNIZIK Students&apos; Union Government
+                </h3>
+                <div className="mk-body mt-6 max-w-[48ch] space-y-5">
+                  <p>
+                    BataMart is officially partnered with the Students&apos; Union Government (SUG) of Nnamdi Azikiwe University, Awka.
+                    This partnership is a recognition of BataMart&apos;s role in improving campus commerce and student welfare.
+                  </p>
+                  <p>
+                    With SUG&apos;s backing, BataMart operates as a trusted platform endorsed by the student body leadership —
+                    giving buyers and sellers the confidence that the platform is accountable and here to stay.
+                  </p>
+                </div>
+              </Reveal>
+            </div>
+          </div>
+
+          {/* ── Achievements ── */}
+          <div className="mt-[clamp(3rem,6vw,5rem)] grid gap-px sm:grid-cols-3 bg-[rgba(240,236,228,0.14)] border border-[rgba(240,236,228,0.14)]">
+            {[
+              { figure: 'SUG', label: 'Official campus partner', desc: 'Endorsed by the student union government' },
+              { figure: '1st', label: 'Campus marketplace', desc: 'The first dedicated student-to-student marketplace at UNIZIK' },
+              { figure: '24/7', label: 'Platform access', desc: 'Open around the clock for the entire student body' },
+            ].map((item, i) => (
+              <Reveal key={item.label} delay={i * 0.08} className="mk-ink">
+                <div className="p-[clamp(1.4rem,3vw,2.4rem)] h-full text-center">
+                  <Award className="w-5 h-5 mk-accent mx-auto" strokeWidth={1.5} />
+                  <p className="mk-mono mk-accent mt-4 text-[1.6rem] font-bold">{item.figure}</p>
+                  <h4 className="mk-h3 mt-2 text-[clamp(0.95rem,1.4vw,1.15rem)]">{item.label}</h4>
+                  <p className="mk-body mt-2 text-[0.88rem] max-w-[28ch] mx-auto">{item.desc}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <CurveDivider from="ink" to="paper" glow />
 
       {/* ═══ FEATURES ══════════════════════════════════════════════════ */}
@@ -315,7 +378,7 @@ export default function AboutPage() {
         <div className="mk-shell">
           <div className="flex flex-wrap items-end justify-between gap-8">
             <SectionHead
-              index="06"
+              index="07"
               eyebrow="What you get"
               lines={['The parts that', 'make it work']}
             />

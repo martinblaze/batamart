@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../core/motion/motion.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/states/empty_state.dart';
@@ -100,7 +101,7 @@ class NotificationsScreen extends ConsumerWidget {
                       }
                     },
                   ),
-                );
+                ).enter(index: index);
               },
             ),
           );

@@ -68,6 +68,7 @@ interface Product {
     completedOrders: number
     profilePhoto?: string
   }
+  isNonRefundable?: boolean
   _count?: { orders: number }
 }
 
@@ -1245,6 +1246,12 @@ export default function ProductDetailPage() {
                 <Shield className="h-3 w-3 text-success" strokeWidth={2} />
                 Secure checkout · Buyer protection
               </p>
+              {product.isNonRefundable && (
+                <div className="mt-2 flex items-center gap-1.5 rounded-md bg-danger/10 border border-danger/20 px-2.5 py-1.5">
+                  <AlertCircle className="h-3.5 w-3.5 text-danger flex-shrink-0" strokeWidth={2} />
+                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-danger">Non-refundable · No returns accepted</span>
+                </div>
+              )}
             </div>
 
             {stockKnown && effectiveStock > 0 && (
