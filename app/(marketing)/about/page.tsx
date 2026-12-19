@@ -320,11 +320,13 @@ export default function AboutPage() {
 
           <div className="mt-[clamp(3rem,6vw,5rem)] grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16 items-center">
             <Reveal>
-              <div className="relative mx-auto max-w-[400px] lg:max-w-none">
-                <ImageReveal
+              <div className="flex items-center justify-center p-8 lg:p-12">
+                <img
                   src="/images/Partners/SUG-partnership.png"
                   alt="BataMart × UNIZIK Students' Union Government partnership seal"
-                  className="aspect-[3/1] w-full object-contain"
+                  className="w-full max-w-[420px] h-auto object-contain"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
             </Reveal>
