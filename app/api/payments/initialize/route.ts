@@ -53,10 +53,12 @@ export function calculateFees(subtotal: number, deliveryFee: number) {
   const riderShare            = Math.round(deliveryFee * RIDER_SHARE_PERCENT * 100) / 100
   const PLATFORM_DELIVERY_CUT = Math.round(deliveryFee * PLATFORM_SHARE_PERCENT * 100) / 100
 
-  const platformFeeFromProducts = subtotal * PLATFORM_RATE
-  const sellerShare             = subtotal - platformFeeFromProducts
+  // Sellers receive 100% of their listed price. BataMart's 5% is added on
+  // top for the buyer — rolled into the total so it's invisible.
+  const platformFeeFromProducts = Math.round(subtotal * PLATFORM_RATE * 100) / 100
+  const sellerShare             = subtotal
   const platformTotal           = platformFeeFromProducts + PLATFORM_DELIVERY_CUT
-  const totalAmount             = subtotal + deliveryFee
+  const totalAmount             = subtotal + platformFeeFromProducts + deliveryFee
 
   return {
     subtotal,

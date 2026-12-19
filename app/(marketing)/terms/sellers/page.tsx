@@ -81,7 +81,7 @@ const SECTIONS: LegalSection[] = [
           { text: "All payments are processed through BataMart's secure escrow system. The buyer's money is held while the order is collected, delivered and confirmed." },
           { text: 'You are paid into your BataMart wallet 48 hours after the buyer confirms delivery, if no dispute has been opened in that time. It is not paid when the order is placed.' },
           { text: "In the event of a dispute, funds remain in escrow until the dispute is resolved by BataMart's support team." },
-          { text: 'BataMart charges a 5% commission on the product price of each completed order. The delivery fee is paid by the buyer and is not taken from you.' },
+          { text: 'BataMart does not charge sellers any commission or platform fees. You receive 100% of your listed price. The delivery fee is paid by the buyer and is not taken from you.' },
           { text: 'If an order is cancelled before pickup, for example because the product is not available, the buyer is refunded and the money held for you is released back.' },
         ]}
       />

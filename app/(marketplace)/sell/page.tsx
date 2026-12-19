@@ -129,8 +129,7 @@ function ConfirmListingModal({
 }) {
   const [agreed, setAgreed] = useState(false)
   const fmt = (n: number) => new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN', maximumFractionDigits: 0 }).format(n)
-  const fee = price * 0.05
-  const receive = price * 0.95
+  const receive = price
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
@@ -147,28 +146,18 @@ function ConfirmListingModal({
         </div>
 
         <div className="mb-4 border border-border bg-surface p-4">
-          <p className="text-xs font-semibold text-primary uppercase tracking-wider mb-3">Fee Breakdown</p>
+          <p className="text-xs font-semibold text-primary uppercase tracking-wider mb-3">Payout summary</p>
           {!hasStructuredVariants ? (
-            <>
-              <div className="space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-ink-secondary">Your listed price</span>
-                  <span className="font-semibold text-ink">{fmt(price)}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-ink-secondary">Platform fee (5%)</span>
-                  <span className="font-semibold text-danger">− {fmt(fee)}</span>
-                </div>
-                <div className="border-t border-primary/20 pt-2 flex justify-between">
-                  <span className="font-semibold text-ink">You receive</span>
-                  <span className="font-semibold text-success text-base">{fmt(receive)}</span>
-                </div>
+            <div className="space-y-2 text-sm">
+              <div className="flex justify-between">
+                <span className="text-ink-secondary">Your listed price</span>
+                <span className="font-semibold text-ink">{fmt(price)}</span>
               </div>
-              <p className="text-[11px] text-primary mt-3 bg-card/60 rounded-xl p-2.5 leading-relaxed flex items-start gap-1.5">
-                <Lightbulb className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" strokeWidth={1.75} />
-                <span>To receive exactly <strong>{fmt(price)}</strong>, list at <strong>{fmt(Math.ceil(price / 0.95))}</strong></span>
-              </p>
-            </>
+              <div className="border-t border-primary/20 pt-2 flex justify-between">
+                <span className="font-semibold text-ink">You receive</span>
+                <span className="font-semibold text-success text-base">{fmt(receive)}</span>
+              </div>
+            </div>
           ) : (
             <>
               <div className="space-y-2 text-sm">
@@ -183,7 +172,7 @@ function ConfirmListingModal({
                 <div className="border-t border-primary/20 pt-2 flex justify-between">
                   <span className="font-semibold text-ink">You receive (range)</span>
                   <span className="font-semibold text-success text-base">
-                    {fmt(minVariantPrice * 0.95)} – {fmt(maxVariantPrice * 0.95)}
+                    {fmt(minVariantPrice)} – {fmt(maxVariantPrice)}
                   </span>
                 </div>
               </div>
@@ -1087,7 +1076,7 @@ export default function SellPage() {
             </div>
             <div className="ui-mono ui-mono-sm flex flex-shrink-0 items-center gap-1.5 border border-white/20 px-3 py-2 text-white/70">
               {CatIcon ? <CatIcon className="h-3.5 w-3.5" strokeWidth={2} /> : <Crown className="h-3.5 w-3.5" strokeWidth={2} />}
-              5% fee
+              No fees
             </div>
           </div>
         </div>
@@ -1114,16 +1103,16 @@ export default function SellPage() {
               {!hasStructuredVariants ? (
                 <>
                   <span className="text-ink-secondary">You'll receive </span>
-                  <span className="font-semibold text-success">{fmt(parseFloat(formData.price) * 0.95)}</span>
-                  <span className="text-ink-muted text-xs"> after 5% fee</span>
+                  <span className="font-semibold text-success">{fmt(parseFloat(formData.price))}</span>
+                  <span className="text-ink-muted text-xs"> — no seller fees</span>
                 </>
               ) : (
                 <>
                   <span className="text-ink-secondary">Variant payout range </span>
                   <span className="font-semibold text-success">
-                    {minVariantPrice > 0 ? fmt(minVariantPrice * 0.95) : '—'}{maxVariantPrice > 0 ? ` - ${fmt(maxVariantPrice * 0.95)}` : ''}
+                    {minVariantPrice > 0 ? fmt(minVariantPrice) : '—'}{maxVariantPrice > 0 ? ` - ${fmt(maxVariantPrice)}` : ''}
                   </span>
-                  <span className="text-ink-muted text-xs"> after 5% fee</span>
+                  <span className="text-ink-muted text-xs"> — no seller fees</span>
                 </>
               )}
             </div>

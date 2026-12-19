@@ -69,11 +69,11 @@ const SECTIONS: LegalSection[] = [
       <>
         <LegalList
           items={[
-            { text: '70% of the seller share (after platform commission) is released to your available balance immediately when a buyer completes payment.' },
+            { text: '70% of your listed price is released to your available balance immediately when a buyer completes payment.' },
             { text: 'The remaining 30% is held in escrow and released to your available balance immediately after the buyer confirms delivery.' },
             { text: 'The 70/30 split applies only to products you list as non-refundable.' },
             { text: 'Products you list as standard (refundable) follow the normal escrow rules — full amount held until delivery confirmation plus 48 hours.' },
-            { text: 'Platform commission (5%) is deducted before the split is calculated.' },
+            { text: 'BataMart does not charge sellers any commission — you receive exactly what you list.' },
           ]}
         />
         <LegalNote tone="warn" title="Misuse">

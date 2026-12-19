@@ -134,7 +134,7 @@ const SECTIONS: LegalSection[] = [
             { text: 'Sellers do not receive an immediate payout at checkout.' },
             { text: 'If an order is cancelled, for example because the product is not available, the full amount is refunded to your BataMart wallet. You can spend it on any order or withdraw it. Other refunds follow our dispute resolution policy.' },
             { text: 'You can top up your wallet at any time and use it to pay for orders. Withdrawals need your wallet PIN, and the minimum withdrawal is ₦2,000.' },
-            { text: 'BataMart charges a 5% commission on the product price of completed sales. The delivery fee is paid by the buyer and is not taken from the seller.' },
+            { text: 'BataMart does not charge sellers any commission or fees. The delivery fee is paid by the buyer and is not taken from the seller.' },
           ]}
         />
         <LegalNote title="Why settlement waits">
@@ -170,7 +170,7 @@ const SECTIONS: LegalSection[] = [
         <p className="font-medium text-[#0B0B0D] mt-9">Payment structure (70/30 split)</p>
         <LegalList
           items={[
-            { text: '70% of the seller share is released to the reseller immediately after a buyer pays, so the reseller can purchase and prepare the item.' },
+            { text: '70% of the listed price is released to the reseller immediately after a buyer pays, so the reseller can purchase and prepare the item.' },
             { text: 'The remaining 30% is held in escrow and released instantly after the buyer confirms delivery.' },
             { text: 'This split applies only to products marked as non-refundable by an approved reseller.' },
           ]}
@@ -374,7 +374,7 @@ export default function TermsPage() {
         meta={[
           { label: 'Dispute window', value: '48h' },
           { label: 'Delivery fee', value: '₦1,200' },
-          { label: 'Commission', value: '5%' },
+          { label: 'Seller fees', value: '0%' },
           { label: 'Minimum age', value: '16' },
         ]}
       />
