@@ -182,8 +182,7 @@ export async function PATCH(
 
     const isBuyer  = existingOrder.buyerId  === user.id;
     const isSeller = existingOrder.sellerId === user.id;
-    const isRider  = user.role === 'RIDER';
-    const isRider  = existingOrder.riderId  === user.id;
+    const isRider  = user.role === 'RIDER' && existingOrder.riderId === user.id;
     const isAdmin  = user.role === 'ADMIN';
 
     if (!isBuyer && !isSeller && !isRider && !isAdmin) {
