@@ -95,8 +95,10 @@ export default function SplashScreen() {
     sessionStorage.setItem('batamart_splash_app', '1')
     setPhase('idle')
 
-    // Preload logo fully before showing anything
-    preloadImage('/BATAMART - logo.png').then(() => {
+    Promise.all([
+      preloadImage('/BATAMART - logo.png'),
+      preloadImage('/images/Partners/SUG-partnership.png'),
+    ]).then(() => {
       if (cancelled) return
 
       setVisible(true)
@@ -109,19 +111,18 @@ export default function SplashScreen() {
 
       outTimer = setTimeout(() => {
         if (!cancelled) setPhase('out')
-      }, 2500)
+      }, 3200)
 
       doneTimer = setTimeout(() => {
         if (cancelled) return
 
         setVisible(false)
         unblockPage()
-        // Signal marketplace page that splash is finished
         window.dispatchEvent(new CustomEvent('batamart:splash-done'))
         if (isAppMode && pathname === '/') {
           router.replace('/marketplace?app=true')
         }
-      }, 3000)
+      }, 3700)
     })
 
     return () => {
@@ -133,36 +134,81 @@ export default function SplashScreen() {
 
   if (!visible) return null
 
+  const ease = 'cubic-bezier(0.45,0,0.55,1)'
+
   const logoStyle: React.CSSProperties = {
     opacity: phase === 'in' ? 1 : 0,
-    transform: phase === 'out' ? 'translateY(-8px)' : 'translateY(0)',
+    transform:
+      phase === 'idle' ? 'scale(0.8)'
+        : phase === 'out' ? 'translateY(-8px) scale(1)'
+          : 'scale(1)',
     transition:
       phase === 'in'
-        ? 'opacity 700ms cubic-bezier(0.45,0,0.55,1) 200ms'
+        ? `opacity 600ms ${ease} 100ms, transform 600ms ${ease} 100ms`
         : phase === 'out'
           ? 'opacity 400ms ease, transform 400ms ease'
           : 'none',
   }
 
-  const textStyle: React.CSSProperties = {
+  const taglineStyle: React.CSSProperties = {
     opacity: phase === 'in' ? 1 : 0,
     transform:
       phase === 'in' ? 'translateY(0)'
-        : phase === 'out' ? 'translateY(-20px)'
-          : 'translateY(30px)',
+        : phase === 'out' ? 'translateY(-12px)'
+          : 'translateY(16px)',
     transition:
       phase === 'in'
-        ? 'opacity 700ms cubic-bezier(0.45,0,0.55,1) 600ms, transform 700ms cubic-bezier(0.45,0,0.55,1) 600ms'
+        ? `opacity 600ms ${ease} 350ms, transform 600ms ${ease} 350ms`
         : phase === 'out'
-          ? 'opacity 400ms ease, transform 400ms ease'
+          ? 'opacity 350ms ease, transform 350ms ease'
           : 'none',
+  }
+
+  const subtitleStyle: React.CSSProperties = {
+    opacity: phase === 'in' ? 1 : 0,
+    transform:
+      phase === 'in' ? 'translateY(0)'
+        : phase === 'out' ? 'translateY(-12px)'
+          : 'translateY(12px)',
+    transition:
+      phase === 'in'
+        ? `opacity 600ms ${ease} 550ms, transform 600ms ${ease} 550ms`
+        : phase === 'out'
+          ? 'opacity 300ms ease, transform 300ms ease'
+          : 'none',
+  }
+
+  const partnerStyle: React.CSSProperties = {
+    opacity: phase === 'in' ? 1 : 0,
+    transform:
+      phase === 'in' ? 'translateY(0)'
+        : phase === 'out' ? 'translateY(8px)'
+          : 'translateY(20px)',
+    transition:
+      phase === 'in'
+        ? `opacity 700ms ${ease} 800ms, transform 700ms ${ease} 800ms`
+        : phase === 'out'
+          ? 'opacity 300ms ease, transform 300ms ease'
+          : 'none',
+  }
+
+  const barStyle: React.CSSProperties = {
+    opacity: phase === 'in' ? 1 : 0,
+    transition:
+      phase === 'in'
+        ? `opacity 500ms ${ease} 1000ms`
+        : 'opacity 300ms ease',
   }
 
   return (
     <div
       id="__splash_screen"
-      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-card"
+      className="fixed inset-0 z-[9999] flex flex-col items-center justify-between bg-card"
+      style={{ padding: '0 32px 48px' }}
     >
+      <div style={{ flex: 1 }} />
+
+      {/* Logo */}
       <img
         src="/BATAMART - logo.png"
         alt="BataMart"
@@ -173,17 +219,89 @@ export default function SplashScreen() {
           ...logoStyle,
         }}
       />
+
+      {/* Tagline */}
       <p
         style={{
-          marginTop: '12px',
-          color: '#1E90FF',
-          fontSize: '16px',
-          fontWeight: 600,
-          ...textStyle,
+          marginTop: '16px',
+          fontSize: '22px',
+          fontWeight: 700,
+          color: 'var(--foreground, #111)',
+          letterSpacing: '-0.3px',
+          textAlign: 'center',
+          ...taglineStyle,
         }}
       >
-        Campus Marketplace
+        Everything you need, <span style={{ fontStyle: 'italic' }}>delivered</span>.
       </p>
+
+      {/* Subtitle */}
+      <p
+        style={{
+          marginTop: '8px',
+          fontSize: '14px',
+          fontWeight: 400,
+          color: 'var(--muted-foreground, #888)',
+          textAlign: 'center',
+          ...subtitleStyle,
+        }}
+      >
+        The campus marketplace, in your pocket.
+      </p>
+
+      <div style={{ flex: 2 }} />
+
+      {/* SUG Partnership badge */}
+      <div style={{ textAlign: 'center', ...partnerStyle }}>
+        <img
+          src="/images/Partners/SUG-partnership.png"
+          alt="SUG × BataMart"
+          style={{ height: '40px', objectFit: 'contain', margin: '0 auto' }}
+        />
+        <p
+          style={{
+            marginTop: '6px',
+            fontSize: '9px',
+            fontWeight: 600,
+            color: 'var(--muted-foreground, #888)',
+            letterSpacing: '1.6px',
+            textTransform: 'uppercase',
+          }}
+        >
+          Official Partner of UNIZIK SUG
+        </p>
+      </div>
+
+      {/* Loading bar */}
+      <div
+        style={{
+          marginTop: '32px',
+          width: '100%',
+          maxWidth: '200px',
+          height: '2px',
+          borderRadius: '1px',
+          background: 'var(--border, #e5e5e5)',
+          overflow: 'hidden',
+          ...barStyle,
+        }}
+      >
+        <div
+          style={{
+            width: '40%',
+            height: '100%',
+            background: 'var(--foreground, #111)',
+            borderRadius: '1px',
+            animation: phase === 'in' ? 'splashBar 1.4s ease-in-out infinite' : 'none',
+          }}
+        />
+      </div>
+
+      <style>{`
+        @keyframes splashBar {
+          0% { transform: translateX(-100%); }
+          100% { transform: translateX(350%); }
+        }
+      `}</style>
     </div>
   )
 }
