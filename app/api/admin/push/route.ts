@@ -57,6 +57,7 @@ export async function POST(request: NextRequest) {
     const emailHeading = String(body.emailHeading || '').trim() || title
     const emailBody = String(body.emailBody || '').trim() || message
     const emailButton = String(body.emailButton || '').trim() || 'Open BataMart'
+    const emailBanner = String(body.emailBanner || '').trim() || ''
     const emailParagraphs = emailBody.split(/\n\s*\n/).map(p => p.trim().replace(/\n/g, ' ')).filter(Boolean)
 
     if (!title || !message) {
@@ -143,6 +144,7 @@ export async function POST(request: NextRequest) {
                     preheader: message,
                     greeting: firstNames.get(id) ? `Hi ${firstNames.get(id)},` : 'Hello,',
                     heading: emailHeading,
+                    ...(emailBanner ? { bannerImage: emailBanner } : {}),
                     lines: emailParagraphs,
                     ctaLabel: emailButton,
                     ctaUrl: url,

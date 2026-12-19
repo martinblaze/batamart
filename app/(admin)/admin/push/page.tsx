@@ -234,6 +234,7 @@ function SugPartnershipCard() {
           emailHeading: 'BataMart is officially partnered with UNIZIK SUG',
           emailBody: `We are proud to announce that BataMart has officially partnered with the Students' Union Government (SUG) of Nnamdi Azikiwe University, Awka.\n\nThis partnership is a recognition of BataMart's role in improving campus commerce and student welfare. It means enhanced trust and security for all your transactions on the platform.\n\nWhat this means for you:\n• BataMart is now a recognized campus marketplace by school authorities\n• Stronger student welfare through better campus commerce\n• Direct collaboration with SUG on student-focused initiatives\n\nThank you for being part of the BataMart community. Together with SUG, we are building something great.`,
           emailButton: 'Learn more',
+          emailBanner: 'https://batamart.com/images/Partners/SUG-partnership.png',
         }),
       })
       const data = await res.json()

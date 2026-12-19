@@ -24,6 +24,8 @@ export interface EmailContent {
   eyebrow?: string
   /** Optional key/value rows (receipts, summaries). */
   rows?: { label: string; value: string }[]
+  /** Full-width banner image URL shown below the heading. Must be absolute https. */
+  bannerImage?: string
   /** Promotional emails link to preferences; transactional ones don't need to. */
   showPreferences?: boolean
   /** Product cards (1 to 4) with photo, name, price and optional "% off". Each links to the product. */
@@ -105,6 +107,7 @@ ${preheader}
   <tr><td style="background:#ffffff;border:1px solid #e3e0d8;padding:34px 30px;">
     ${c.eyebrow ? `<p style="margin:0 0 10px;font-family:'Courier New',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9a958c;">${esc(c.eyebrow)}</p>` : ''}
     <h1 style="margin:0 0 18px;font-size:26px;line-height:1.25;color:#131311;font-weight:700;">${esc(c.heading)}</h1>
+    ${c.bannerImage && /^https:\/\//i.test(c.bannerImage) ? `<img src="${esc(c.bannerImage)}" alt="" width="496" style="display:block;width:100%;max-width:496px;height:auto;border:0;margin:0 0 20px;" />` : ''}
     ${c.greeting ? `<p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#131311;font-weight:600;">${esc(c.greeting)}</p>` : ''}
     ${c.lines.map(l => `<p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#46453f;">${esc(l)}</p>`).join('')}
     ${cards}
