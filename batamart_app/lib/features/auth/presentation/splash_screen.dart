@@ -108,57 +108,21 @@ class _SplashScreenState extends State<SplashScreen>
               const SizedBox(height: AppSpacing.xxl),
 
               // ── SUG Partnership badge with motion ──
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.lg,
-                  vertical: AppSpacing.md,
-                ),
-                decoration: BoxDecoration(
-                  border: Border.all(color: p.hairline),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(20),
-                      child: Image.asset(
-                        'assets/branding/sug_partnership.jpg',
-                        width: 40,
-                        height: 40,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.md),
-                    Flexible(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            'Official SUG Partner',
-                            style: AppTypography.mono(size: 10, color: p.ink)
-                                .copyWith(
-                              letterSpacing: 1.2,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            'UNIZIK Students\' Union Government',
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall
-                                ?.copyWith(
-                              color: p.inkSecondary,
-                              fontSize: 11,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Image.asset(
+                    'assets/branding/sug_partnership.png',
+                    height: 44,
+                    fit: BoxFit.contain,
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  Text(
+                    'OFFICIAL PARTNER OF UNIZIK SUG',
+                    style: AppTypography.mono(size: 9, color: p.inkSecondary)
+                        .copyWith(letterSpacing: 1.6),
+                  ),
+                ],
               )
                   .animate()
                   .fadeIn(

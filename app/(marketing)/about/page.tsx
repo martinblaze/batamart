@@ -322,9 +322,9 @@ export default function AboutPage() {
             <Reveal>
               <div className="relative mx-auto max-w-[400px] lg:max-w-none">
                 <ImageReveal
-                  src="/images/Partners/SUG-partnership.jpg"
+                  src="/images/Partners/SUG-partnership.png"
                   alt="BataMart × UNIZIK Students' Union Government partnership seal"
-                  className="aspect-square w-full"
+                  className="aspect-[3/1] w-full object-contain"
                 />
               </div>
             </Reveal>

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Send, Users, Mail, ArrowRight, CheckCircle2, AlertTriangle, XCircle, Heart, Sparkles, Loader2 } from 'lucide-react'
+import { Send, Users, Mail, ArrowRight, CheckCircle2, AlertTriangle, XCircle, Heart, Sparkles, Loader2, Award } from 'lucide-react'
 import { adminFetch } from '@/lib/auth-client'
 import {
   AdminHeader, AdminPanel, AdminButton,
@@ -203,6 +203,101 @@ function SellerProductRemindersCard() {
   )
 }
 
+const SUG_TITLE = '🎓 BataMart × UNIZIK SUG Partnership'
+const SUG_MESSAGE = 'BataMart is now officially partnered with the Students\' Union Government (SUG) of Nnamdi Azikiwe University! This partnership recognizes BataMart as a trusted campus marketplace. Enhanced trust, security, and student welfare for everyone.'
+
+type SugBroadcastResult = { success: boolean; message: string; reached?: number; failed?: number }
+
+function SugPartnershipCard() {
+  const [loading, setLoading] = useState(false)
+  const [result, setResult] = useState<SugBroadcastResult | null>(null)
+  const [error, setError] = useState('')
+  const [retryId, setRetryId] = useState<string | null>(null)
+
+  const handleSend = async () => {
+    if (!confirm('This sends the SUG Partnership announcement email to ALL users. Continue?')) return
+    setLoading(true)
+    setError('')
+    setResult(null)
+    try {
+      const broadcastId = retryId || `sug-partnership-${crypto.randomUUID()}`
+      const res = await adminFetch('/api/admin/push', {
+        method: 'POST',
+        body: JSON.stringify({
+          title: SUG_TITLE,
+          message: SUG_MESSAGE,
+          target: 'all',
+          url: '/about',
+          channel: 'both',
+          broadcastId,
+          emailSubject: '🎓 BataMart × UNIZIK SUG — Official Partnership Announcement',
+          emailHeading: 'BataMart is officially partnered with UNIZIK SUG',
+          emailBody: `We are proud to announce that BataMart has officially partnered with the Students' Union Government (SUG) of Nnamdi Azikiwe University, Awka.\n\nThis partnership is a recognition of BataMart's role in improving campus commerce and student welfare. It means enhanced trust and security for all your transactions on the platform.\n\nWhat this means for you:\n• BataMart is now a recognized campus marketplace by school authorities\n• Stronger student welfare through better campus commerce\n• Direct collaboration with SUG on student-focused initiatives\n\nThank you for being part of the BataMart community. Together with SUG, we are building something great.`,
+          emailButton: 'Learn more',
+        }),
+      })
+      const data = await res.json()
+      if (res.ok) {
+        setResult(data)
+        setRetryId(data.remaining > 0 || data.failed > 0 ? data.broadcastId : null)
+      } else {
+        setError(data.error || 'Failed to send announcement.')
+      }
+    } catch {
+      setError('Unexpected error sending announcement.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <section className="border border-emerald-500/25 bg-card">
+      <div className="flex items-start gap-4 border-b border-border p-5 sm:p-6">
+        <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center border border-emerald-500/25 bg-emerald-500/5">
+          <Award className="h-4 w-4 text-emerald-600" strokeWidth={1.75} />
+        </span>
+        <div className="min-w-0">
+          <p className="ui-eyebrow mb-3">Partnership</p>
+          <h2 className="text-lg text-ink">SUG Partnership Announcement</h2>
+          <p className="mt-2 max-w-[62ch] text-sm leading-relaxed text-ink-secondary">
+            Send the official BataMart × UNIZIK SUG partnership announcement to all users via push notification and email.
+            This is a milestone announcement — it sends once per user.
+          </p>
+        </div>
+      </div>
+
+      <div className="space-y-5 p-5 sm:p-6">
+        <div className="border border-border p-4 text-sm text-ink-secondary">
+          <p className="font-medium text-ink mb-2">Email includes:</p>
+          <ul className="space-y-1 list-disc pl-4">
+            <li>Official partnership announcement with personalized greeting</li>
+            <li>What it means for users (trust, security, student welfare)</li>
+            <li>Link to the About page for more details</li>
+          </ul>
+        </div>
+
+        <div className="flex flex-col gap-4 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-ink-secondary">
+            Sends push + email to every active user. Users who already received it are skipped.
+          </p>
+          <AdminButton
+            onClick={handleSend}
+            disabled={loading}
+            tone="ink"
+            className="h-11 flex-shrink-0 px-6"
+          >
+            {loading ? 'Sending…' : retryId ? 'Continue sending' : 'Push SUG announcement'}
+            {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Send className="h-3.5 w-3.5" strokeWidth={2} />}
+          </AdminButton>
+        </div>
+
+        {error && <StatusBanner kind="error">{error}</StatusBanner>}
+        {result && <StatusBanner kind={result.success ? 'success' : 'warning'}>{result.message}</StatusBanner>}
+      </div>
+    </section>
+  )
+}
+
 type AdminPushResult = {
   success: boolean
   message: string
@@ -344,6 +439,7 @@ This cannot be undone.`)
         description="Send a push to everyone, or to a single account, to verify delivery end to end."
       />
 
+      <SugPartnershipCard />
       <SellerProductRemindersCard />
       <GirlfriendsDayAnnounceCard />
 

@@ -116,7 +116,7 @@ export function MarketingFooter() {
         </div>
 
         <div className="mt-10 flex items-center gap-3 pt-8 border-t border-[rgba(240,236,228,0.14)]">
-          <img src="/images/Partners/SUG-partnership.jpg" alt="SUG × BataMart" className="w-8 h-8 rounded-full object-cover" />
+          <img src="/images/Partners/SUG-partnership.png" alt="SUG × BataMart" className="h-7 w-auto object-contain" />
           <span className="mk-mono opacity-60 text-[0.7rem]">Official partner of UNIZIK Students&apos; Union Government</span>
         </div>
 
