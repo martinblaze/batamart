@@ -5,7 +5,6 @@ import { ShieldCheck, Clock, CheckCircle, XCircle, ExternalLink, ChevronLeft, Ch
 import {
   AdminHeader, AdminEmpty, AdminButton, AdminTable, Th, Td, Tr,
 } from '@/components/admin/AdminUI'
-import { Badge } from '@/components/ui/Badge'
 
 interface Reseller {
   id: string
@@ -134,7 +133,7 @@ export default function ResellersPage() {
         </div>
       ) : resellers.length === 0 ? (
         <AdminEmpty
-          icon={<ShieldCheck className="w-10 h-10 text-ink-muted" strokeWidth={1.5} />}
+          icon={ShieldCheck}
           title={`No ${statusFilter.toLowerCase()} reseller applications`}
           description={statusFilter === 'PENDING' ? 'New applications will appear here when sellers apply for reseller status.' : undefined}
         />
