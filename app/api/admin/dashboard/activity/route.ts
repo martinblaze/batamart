@@ -59,7 +59,7 @@ export async function GET(req: NextRequest) {
           type: true,
           status: true,
           createdAt: true,
-          reportedBy: { select: { name: true } },
+          reporter: { select: { name: true } },
           reason: true,
         },
       }),
