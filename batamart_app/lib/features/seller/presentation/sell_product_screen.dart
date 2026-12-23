@@ -1058,8 +1058,7 @@ class _SellProductScreenState extends ConsumerState<SellProductScreen> {
 
   Widget _buildStep4() {
     final price = double.tryParse(_priceController.text.trim()) ?? 0;
-    final platformFee = price * 0.05;
-    final youReceive = price - platformFee;
+    final youReceive = price;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1085,15 +1084,15 @@ class _SellProductScreenState extends ConsumerState<SellProductScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
-                'Platform Fee Breakdown',
+                'Earnings Summary',
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: AppSpacing.sm),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('Platform fee (5% of price)'),
-                  Text('-₦${platformFee.toStringAsFixed(0)}'),
+                  const Text('Seller fees'),
+                  const Text('None', style: TextStyle(fontWeight: FontWeight.w600)),
                 ],
               ),
               Row(
@@ -1108,8 +1107,7 @@ class _SellProductScreenState extends ConsumerState<SellProductScreen> {
               ),
               const SizedBox(height: AppSpacing.sm),
               Text(
-                'A further cut (30% of the delivery fee) is also deducted per order — it varies by '
-                'the buyer\'s delivery zone, so it isn\'t known until an order is actually placed.',
+                'You receive 100% of your listed price — no platform fees.',
                 style: TextStyle(fontSize: 12, color: context.palette.inkSecondary),
               ),
             ],
@@ -1237,8 +1235,7 @@ class _ConfirmListingContentState extends State<_ConfirmListingContent> {
 
   @override
   Widget build(BuildContext context) {
-    final fee = widget.price * 0.05;
-    final youReceive = widget.price - fee;
+    final youReceive = widget.price;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -1263,8 +1260,8 @@ class _ConfirmListingContentState extends State<_ConfirmListingContent> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('Platform fee (5%)'),
-                  Text('-₦${fee.toStringAsFixed(0)}'),
+                  const Text('Seller fees'),
+                  const Text('None'),
                 ],
               ),
               const Divider(),
@@ -1283,7 +1280,7 @@ class _ConfirmListingContentState extends State<_ConfirmListingContent> {
               ),
               const SizedBox(height: AppSpacing.sm),
               Text(
-                'To net ₦${widget.price.toStringAsFixed(0)}, list at ₦${(widget.price / 0.95).toStringAsFixed(0)} instead.',
+                'You receive 100% of your listed price — no platform fees.',
                 style: TextStyle(fontSize: 12, color: context.palette.inkSecondary),
               ),
             ],

@@ -84,8 +84,8 @@ class _BecomeSellerScreenState extends ConsumerState<BecomeSellerScreen> {
         ),
         const SizedBox(height: AppSpacing.lg),
         Text(
-          'A 5% platform fee applies to each sale. You can switch between buyer and seller view '
-          'any time after upgrading.',
+          'No seller fees — you receive 100% of your listed price. You can switch between buyer '
+          'and seller view any time after upgrading.',
           style: TextStyle(color: context.palette.inkSecondary),
         ),
         if (_error != null) ...[

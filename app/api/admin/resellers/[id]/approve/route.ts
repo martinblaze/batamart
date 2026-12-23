@@ -2,6 +2,7 @@ export const dynamic = 'force-dynamic'
 import { NextRequest, NextResponse } from 'next/server'
 import jwt from 'jsonwebtoken'
 import prisma from '@/lib/prisma'
+import { notifyUser } from '@/lib/notify/dispatch'
 
 async function verifyAdmin(req: NextRequest) {
   const authHeader = req.headers.get('authorization')
@@ -51,6 +52,46 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
     },
     select: { id: true, name: true, resellerStatus: true },
   })
+
+  const firstName = (updated.name || '').trim().split(/\s+/)[0] || 'there'
+
+  notifyUser(id, {
+    category: 'account',
+    type: 'ACCOUNT_UPDATE',
+    title: action === 'approve'
+      ? 'Reseller application approved!'
+      : 'Reseller application update',
+    message: action === 'approve'
+      ? 'Your reseller application has been approved. You can now list non-refundable items with a 70/30 revenue split.'
+      : 'Your reseller application was not approved at this time. Please contact support for more details.',
+    url: action === 'approve' ? '/sell' : '/become-seller',
+    push: true,
+    inApp: true,
+    email: {
+      subject: action === 'approve'
+        ? 'Your reseller application has been approved!'
+        : 'Update on your reseller application',
+      preheader: action === 'approve'
+        ? 'You can now list non-refundable items on BataMart'
+        : 'An update on your BataMart reseller application',
+      greeting: `Hi ${firstName},`,
+      heading: action === 'approve'
+        ? 'You\'re approved as a reseller!'
+        : 'Application update',
+      lines: action === 'approve'
+        ? [
+            'Great news — your reseller application has been approved! You can now list non-refundable items on BataMart.',
+            'As a reseller, you earn 70% of your listed price on each sale. Start listing your products now.',
+          ]
+        : [
+            'We\'ve reviewed your reseller application and unfortunately it was not approved at this time.',
+            'If you believe this was in error or would like to reapply, please reach out to our support team.',
+          ],
+      ctaLabel: action === 'approve' ? 'Start selling' : 'Contact support',
+      ctaUrl: action === 'approve' ? '/sell' : '/support',
+      signoff: 'The BataMart team',
+    },
+  }).catch(() => {})
 
   return NextResponse.json({ success: true, user: updated })
 }
